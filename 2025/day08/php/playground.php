@@ -22,11 +22,11 @@ $next_cid = 1;
 $max = count($boxes);
 
 // calc nearest boxes
-for ($b1 = 0; $b1 < $max; $b1++) {
+for ($b1 = 0; $b1 < $max - 1; $b1++) {
     $box1 = $boxes[$b1];
     [, $nearest_dist1] = $nearest[$box1] ?? ['', INF];
 
-    for ($b2 = 0; $b2 < $max; $b2++) {
+    for ($b2 = $b1 + 1; $b2 < $max; $b2++) {
         if ($b1 === $b2) continue;
         $box2 = $boxes[$b2];
         [, $nearest_dist2] = $nearest[$box2] ?? ['', INF];
@@ -77,8 +77,8 @@ $n_pairs = 0;
 // }
 
 foreach ($nearest as $b1 => [$b2,]) {
+    if ($n_pairs++ >= 10) break;
     if (isset($circuits[$b1]) && isset($circuits[$b2])) continue;
-    if ($n_pairs++ > $max_pairs) break;
 
     $cid1 = $circuits[$b1] ?? 0;
     if ($cid1) {
@@ -95,8 +95,11 @@ foreach ($nearest as $b1 => [$b2,]) {
     $circuits[$b1] = $circuits[$b2] = $next_cid++;
 }
 
-print_r($circuits);
 $sizes = array_count_values($circuits);
 rsort($sizes);
+
 print_r($sizes);
 
+$p1 = $sizes[0] * $sizes[1] * $sizes[2];
+
+echo "p1: {$p1}\n";
