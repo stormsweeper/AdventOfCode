@@ -15,20 +15,43 @@ for ($f = 0; $f < 6; $f++) {
     }
 }
 
-$current_waypoint = 'r';
-$travel = 0;
+function runprog(string $prog): int {
+    global $dists;
+    $current_waypoint = 'r';
+    $travel = 0;
+    $eol = strlen($prog);
+    $ptr = 0;
 
-$prog = trim(file_get_contents($argv[1]));
-$eol = strlen($prog);
-$ptr = 0;
+    while ($ptr < $eol) {
+        $next_waypoint = $prog[$ptr];
 
-while ($ptr < $eol) {
-    $next_waypoint = $prog[$ptr];
+        $travel += $dists[$current_waypoint][$next_waypoint];
+        $current_waypoint = $next_waypoint;
 
-    $travel += $dists[$current_waypoint][$next_waypoint];
-    $current_waypoint = $next_waypoint;
-
-    $ptr++;
+        $ptr++;
+    }
+    return $travel;
 }
 
-echo "p1: {$travel}\n";
+function optimizeprog(string $prog): string {
+    $opt = '';
+    $optorder = 'rvbgyo';
+    $counts = count_chars($prog, 1);
+    for ($i = 0; $i < 6; $i++) {
+        $w = $optorder[$i];
+        $c = $counts[ord($w)] ?? 0;
+        if ($c < 1) continue;
+        $opt .= str_repeat($w, $c);
+    }
+    return $opt;
+}
+
+$prog = trim(file_get_contents($argv[1]));
+
+$p1 = runprog($prog);
+
+echo "p1: {$p1}\n";
+
+$p2 = runprog(optimizeprog($prog));
+
+echo "p2: {$p2}\n";
