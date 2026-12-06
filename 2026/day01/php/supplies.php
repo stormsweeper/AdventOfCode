@@ -6,9 +6,13 @@ $cids = array_map('intval', $cids);
 
 $counts = array_count_values($cids);
 arsort($counts);
+$cids_by_freq = array_keys($counts);
 
-$top = array_slice(array_keys($counts), 0, 3);
+$top = array_slice($cids_by_freq, 0, 3);
+$bottom = array_slice($cids_by_freq, -3);
 
-$prod = array_product($top);
+$top_prod = array_product($top);
+$bottom_prod = array_product($bottom);
 
-echo "p1: {$prod}\n";
+echo "p1: {$top_prod}\n";
+echo "p2: {$bottom_prod}\n";
