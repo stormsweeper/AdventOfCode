@@ -92,4 +92,4 @@ $p1 = $regular;
 $p2 = $regular + $rotated;
 
 echo "p1: {$p1}\n";
-echo "p1: {$p2}\n";
+echo "p2: {$p2}\n";
