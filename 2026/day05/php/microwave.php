@@ -2,6 +2,7 @@
 
 $btns = trim(file_get_contents($argv[1]));
 $btns = explode(' ', $btns);
+$btns = array_combine($btns, $btns);
 $btns = array_map(
     function($def): callable {
         if ($def === '[oct]')  return function($val) { return intval(decoct($val)); };
@@ -49,3 +50,41 @@ foreach ($btns as $btn_a) {
 
 $p1 = array_sum($poss);
 echo "p1: {$p1}\n";
+
+//
+
+$poss = $checked = $calculated = [];
+
+$to_check = [0];
+
+// function calc_all(int $val) {
+//     global $poss, $calculated, $btns;
+//     if (isset($calculated[$val])) return;
+
+//     foreach ($btns as $btn) {
+//         $next = $btn($val);
+//         if ($next === 0) continue;
+//         if ($next > 9999) $next = $val;
+//         $poss[$next] = $next;
+//         calc_all($next);
+//     }
+
+//     $calculated[$val] = $val;
+// }
+
+while ($to_check) {
+    $val = array_pop($to_check);
+    if (isset($calculated[$val])) continue;
+
+    foreach ($btns as $btn => $fn) {
+        $res = $fn($val);
+        if ($res > 9999) $res = $val;
+
+        $poss[$res] = $res;
+        $calculated[$val][$btn] = $res;
+        if (!isset($calculated[$res])) $to_check[] = $res;
+    }
+}
+
+$p2 = array_sum($poss);
+echo "p2: {$p2}\n";
